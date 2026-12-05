@@ -555,7 +555,7 @@ static void RegisterConVars() {
   g_KickClientsWithNoMatchCvar          = CreateConVar("get5_kick_when_no_match_loaded", "0", "Whether the plugin kicks players when no match is loaded and when a match ends.");
   g_KickOnForceEndCvar                  = CreateConVar("get5_kick_on_force_end", "0", "Whether players are kicked from the server when a match is forcefully ended. Requires get5_kick_when_no_match_loaded to be enabled also.");
   g_ShutdownOnEndCvar                   = CreateConVar("get5_shutdown_on_end", "1", "Whether to kick all human clients and shut the server down after a match ends.");
-  g_ShutdownDelayCvar                   = CreateConVar("get5_shutdown_delay", "20", "Seconds to count down in chat before the server kicks everyone and shuts down after a match ends.", 0, true, 1.0, true, 300.0);
+  g_ShutdownDelayCvar                   = CreateConVar("get5_shutdown_delay", "20", "Seconds to wait after the post-match shutdown notice before starting the shutdown sequence.", 0, true, 1.0, true, 300.0);
   g_KnifeCfgCvar                        = CreateConVar("get5_knife_cfg", "get5/knife.cfg", "Config file to execute for the knife round.");
   g_LiveCfgCvar                         = CreateConVar("get5_live_cfg", "get5/live.cfg", "Config file to execute when the game goes live.");
   g_LiveWingmanCfgCvar                  = CreateConVar("get5_live_wingman_cfg", "get5/live_wingman.cfg", "Config file to execute when the game goes live, but for wingman mode.");
@@ -1805,7 +1805,6 @@ static Action Timer_PostMatchShutdownCountdown(Handle timer) {
 
   g_ShutdownSecondsRemaining--;
   if (g_ShutdownSecondsRemaining > 0) {
-    AnnouncePostMatchShutdown(g_ShutdownSecondsRemaining);
     return Plugin_Continue;
   }
 
